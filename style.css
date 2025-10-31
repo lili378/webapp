@@ -1,0 +1,396 @@
+:root {
+    --bg: #7a3e05;
+    --sidebar: #4a2502;
+    --muted: #f0e0d0;
+    --card-bg: #fff;
+    --accent: #9ccc65;
+    --gap: 16px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: Inter, "Poppins", Arial, sans-serif;
+    color: #222;
+    background: #f6f1eb
+}
+
+/* Layout */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 200px;
+    background: var(--sidebar);
+    padding: 28px 16px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: auto;
+}
+
+
+
+
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.brand .logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #f6d88c;
+    color: #3a2501;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px
+}
+
+.brand h1 {
+    font-size: 18px;
+    margin: 0;
+    color: var(--muted)
+}
+
+.filters h4 {
+    margin: 8px 0 6px 0;
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* Buttons */
+button {
+    cursor: pointer
+}
+
+.filter-btn,
+.tag-btn {
+    background: #587c2c;
+    border: none;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+    width: 100%;
+    text-align: left;
+    font-weight: 600;
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: #3a2501
+}
+
+.filter-btn:hover,
+.tag-btn:hover {
+    opacity: .95
+}
+
+/* Topbar */
+.topbar {
+    position: fixed;
+    left: 200px;
+    right: 0;
+    top: 0;
+    height: 64px;
+    background: #532601;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    z-index: 90;
+    color: var(--muted);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .05);
+}
+
+.search-wrap input {
+    width: 380px;
+    max-width: 60vw;
+    padding: 10px 14px;
+    border-radius: 24px;
+    border: none;
+    background: #a2643a;
+    color: #fff;
+}
+
+.small {
+    background: #9c6332;
+    padding: 6px 10px;
+    border-radius: 10px;
+    color: #fff;
+    border: none
+}
+
+/* Main content */
+.content {
+    margin-left: 200px;
+    margin-top: 84px;
+    padding: 18px;
+}
+
+/* View header */
+.view-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px
+}
+
+.view-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #3a2501
+}
+
+.view-sub {
+    color: #6b6b6b;
+    font-size: 13px
+}
+
+/* Masonry gallery using CSS columns */
+.gallery {
+    column-count: 4;
+    column-gap: var(--gap);
+    width: 100%;
+    transition: all .2s ease;
+}
+
+
+/* Gallery grid */
+.gallery {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    grid-auto-rows: 140px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Desktop layout: 6 columns with organic areas */
+@media (min-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-areas:
+            "a a b c c d"
+            "a a b e f d"
+            "g h h e f i"
+            "g j k k l i"
+            "m j n o l i";
+    }
+}
+
+/* Tablet layout: 4 columns */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+    .gallery {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas:
+            "a a b c"
+            "a a d c"
+            "e f f g"
+            "h i j k"
+            "l m n o";
+    }
+}
+
+/* Mobile layout: 2 columns */
+@media (max-width: 639.98px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "a b"
+            "c d"
+            "e f"
+            "g h"
+            "i j"
+            "k l"
+            "m n"
+            "o o";
+    }
+}
+
+/* Area mappings */
+.area-a {
+    grid-area: a;
+}
+
+.area-b {
+    grid-area: b;
+}
+
+.area-c {
+    grid-area: c;
+}
+
+.area-d {
+    grid-area: d;
+}
+
+.area-e {
+    grid-area: e;
+}
+
+.area-f {
+    grid-area: f;
+}
+
+.area-g {
+    grid-area: g;
+}
+
+.area-h {
+    grid-area: h;
+}
+
+.area-i {
+    grid-area: i;
+}
+
+.area-j {
+    grid-area: j;
+}
+
+.area-k {
+    grid-area: k;
+}
+
+.area-l {
+    grid-area: l;
+}
+
+.area-m {
+    grid-area: m;
+}
+
+.area-n {
+    grid-area: n;
+}
+
+.area-o {
+    grid-area: o;
+}
+
+/* Card styling */
+.card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Heart button */
+.heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, .85);
+    border: none;
+    border-radius: 999px;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform .12s ease;
+}
+
+.heart-btn:hover {
+    transform: scale(1.08);
+}
+
+.heart-btn.favorited {
+    color: #d92b4a;
+}
+
+/* Accent band under image (wireframe look) */
+.card .band {
+    height: 8px;
+    background: #7a3e05;
+}
+
+/* Heart button */
+.heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, .85);
+    border: none;
+    border-radius: 999px;
+    padding: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform .12s ease;
+}
+
+.heart-btn:hover {
+    transform: scale(1.08)
+}
+
+.heart-btn.favorited {
+    color: #d92b4a
+}
+
+/* Details area */
+.card .meta {
+    padding: 10px 12px
+}
+
+.card .meta h4 {
+    margin: 0;
+    font-size: 14px;
+    color: #333
+}
+
+.card .meta p {
+    margin: 6px 0 0 0;
+    font-size: 12px;
+    color: #666
+}
+
+/* Empty */
+.empty {
+    margin-left: 200px;
+    margin-top: 120px;
+    text-align: center;
+    color: #666
+}
+
+.hidden {
+    display: none
+}
+
+/* small helpers */
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(255, 255, 255, .06);
+    margin: 8px 0
+}
